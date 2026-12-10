@@ -8,6 +8,13 @@ import { costProblem, isbnProblem, requiredText, wholeNumberProblem, yearProblem
 
 const NEXT_YEAR = new Date().getFullYear() + 1
 
+/** The cover is optional, but when given it must be a plain http(s) URL. */
+function coverImageProblem(value: string) {
+  const url = value.trim()
+  if (!url) return null
+  return /^https?:\/\/\S+$/i.test(url) ? null : 'must start with http:// or https://'
+}
+
 /** Used for both "Add book" (with initial copies) and "Edit book". */
 export function BookForm({ initial, withCopies, submitLabel, onSubmit, onCancel }: {
   initial?: Book
@@ -23,6 +30,7 @@ export function BookForm({ initial, withCopies, submitLabel, onSubmit, onCancel 
     category: initial?.category ?? '',
     publicationYear: initial?.publicationYear?.toString() ?? '',
     replacementCost: initial?.replacementCost?.toString() ?? '',
+    coverImageUrl: initial?.coverImageUrl ?? '',
     initialCopies: '1',
   })
   const [error, setError] = useState<string | null>(null)
@@ -34,6 +42,7 @@ export function BookForm({ initial, withCopies, submitLabel, onSubmit, onCancel 
     category: requiredText(form.category, 'a category', { needsLetter: true, max: 100 }),
     publicationYear: yearProblem(form.publicationYear),
     replacementCost: costProblem(form.replacementCost),
+    coverImageUrl: coverImageProblem(form.coverImageUrl),
     initialCopies: withCopies ? wholeNumberProblem(form.initialCopies, 0, 50) : null,
   })
 
@@ -52,6 +61,7 @@ export function BookForm({ initial, withCopies, submitLabel, onSubmit, onCancel 
         category: form.category.trim(),
         publicationYear: form.publicationYear ? Number(form.publicationYear) : null,
         replacementCost: form.replacementCost ? Number(form.replacementCost) : null,
+        coverImageUrl: form.coverImageUrl.trim() || null,
         ...(withCopies ? { initialCopies: Number(form.initialCopies || 0) } : {}),
       })
     } catch (err) {
@@ -83,6 +93,9 @@ export function BookForm({ initial, withCopies, submitLabel, onSubmit, onCancel 
         </Field>
         <Field label="Replacement cost (₹)" error={checks.error('replacementCost')}>
           <input className={inputClass} type="number" min={0} max={1000000} step="0.01" value={form.replacementCost} onChange={set('replacementCost')} {...checks.field('replacementCost')} />
+        </Field>
+        <Field label="Cover image URL (optional)" error={checks.error('coverImageUrl')}>
+          <input className={inputClass} type="url" value={form.coverImageUrl} onChange={set('coverImageUrl')} {...checks.field('coverImageUrl')} placeholder="https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg" />
         </Field>
         {withCopies && (
           <Field label="Copies to add" error={checks.error('initialCopies')}>

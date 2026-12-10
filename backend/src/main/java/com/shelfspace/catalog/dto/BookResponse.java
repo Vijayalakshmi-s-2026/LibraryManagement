@@ -12,11 +12,12 @@ public record BookResponse(
         String category,
         Integer publicationYear,
         BigDecimal replacementCost,
+        String coverImageUrl,
         long totalCopies,
         long availableCopies
 ) {
     public static BookResponse from(Book b, long total, long available) {
         return new BookResponse(b.getId(), b.getTitle(), b.getAuthor(), b.getIsbn(), b.getCategory(),
-                b.getPublicationYear(), b.getReplacementCost(), total, available);
+                b.getPublicationYear(), b.getReplacementCost(), b.getCoverImageUrl(), total, available);
     }
 }

@@ -17,6 +17,7 @@ public record LoanResponse(
         String bookTitle,
         String bookAuthor,
         String bookIsbn,
+        String bookCoverImageUrl,
         String copyBarcode,
         Long memberId,
         String memberName,

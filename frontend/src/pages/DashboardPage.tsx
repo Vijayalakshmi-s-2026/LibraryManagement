@@ -66,7 +66,7 @@ export function DashboardPage() {
           <Card className="divide-y divide-ink-200/70">
             {recentlyReturned.map((l) => (
               <div key={l.id} className="flex items-center gap-3 px-4 py-3">
-                <BookCover title={l.bookTitle} isbn={l.bookIsbn ?? undefined} size="xs" />
+                <BookCover title={l.bookTitle} coverImageUrl={l.bookCoverImageUrl} isbn={l.bookIsbn ?? undefined} size="xs" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[15px] font-semibold">{l.bookTitle}</p>
                   <p className="truncate text-[13px] text-ink-500">{l.bookAuthor}</p>
@@ -129,7 +129,7 @@ function LoanTile({ loan }: { loan: Loan }) {
     <div className="w-36 shrink-0 snap-start sm:w-40">
       <Link to={loan.bookId ? `/books/${loan.bookId}` : '#'} className="group block">
         <div className="relative">
-          <BookCover title={loan.bookTitle} author={loan.bookAuthor ?? undefined} isbn={loan.bookIsbn ?? undefined} size="fill"
+          <BookCover title={loan.bookTitle} author={loan.bookAuthor ?? undefined} coverImageUrl={loan.bookCoverImageUrl} isbn={loan.bookIsbn ?? undefined} size="fill"
             className={`transition-transform duration-200 group-hover:-translate-y-1 ${loan.status === 'REQUESTED' ? 'opacity-60' : ''}`} />
         </div>
         <p className="mt-2.5 line-clamp-2 text-sm leading-snug font-semibold">{loan.bookTitle}</p>
@@ -163,7 +163,7 @@ function ReservationTile({ reservation: r }: { reservation: Reservation }) {
     <div className="w-36 shrink-0 snap-start sm:w-40">
       <Link to={`/books/${r.bookId}`} className="group block">
         <div className="relative">
-          <BookCover title={r.bookTitle} author={r.bookAuthor} isbn={r.bookIsbn} size="fill" className="transition-transform duration-200 group-hover:-translate-y-1" />
+          <BookCover title={r.bookTitle} author={r.bookAuthor} coverImageUrl={r.bookCoverImageUrl} isbn={r.bookIsbn} size="fill" className="transition-transform duration-200 group-hover:-translate-y-1" />
         </div>
         <p className="mt-2.5 line-clamp-2 text-sm leading-snug font-semibold">{r.bookTitle}</p>
       </Link>

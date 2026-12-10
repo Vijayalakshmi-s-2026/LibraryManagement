@@ -9,7 +9,7 @@ function CoverShelf({ books, caption }: { books: Book[]; caption?: (b: Book) => 
     <div className="-mx-4 flex snap-x scroll-px-4 gap-5 overflow-x-auto px-4 pb-2 [scrollbar-width:thin]">
       {books.map((book) => (
         <Link key={book.id} to={`/books/${book.id}`} className="group w-32 shrink-0 snap-start sm:w-36">
-          <BookCover title={book.title} author={book.author} isbn={book.isbn} size="fill"
+          <BookCover title={book.title} author={book.author} coverImageUrl={book.coverImageUrl} isbn={book.isbn} size="fill"
             className="transition-transform duration-200 group-hover:-translate-y-1" />
           <p className="mt-2.5 line-clamp-2 text-sm leading-snug font-semibold text-ink-900">{book.title}</p>
           <p className="truncate text-[13px] text-ink-500">{book.author}</p>

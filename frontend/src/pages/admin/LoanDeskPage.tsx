@@ -125,7 +125,7 @@ function LoanCard({ loan }: { loan: Loan }) {
   return (
     <div className="px-4 py-3.5">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        <BookCover title={loan.bookTitle} isbn={loan.bookIsbn ?? undefined} size="xs" />
+        <BookCover title={loan.bookTitle} coverImageUrl={loan.bookCoverImageUrl} isbn={loan.bookIsbn ?? undefined} size="xs" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             {loan.bookId

@@ -328,6 +328,7 @@ public class LoanService {
                 book == null ? "(removed)" : book.getTitle(),
                 book == null ? null : book.getAuthor(),
                 book == null ? null : book.getIsbn(),
+                book == null ? null : book.getCoverImageUrl(),
                 copy.getBarcode(), member.getId(), member.getName(),
                 loan.getRequestedAt(), loan.getBorrowedAt(), loan.getDueDate(), loan.getReturnedAt(),
                 loan.getRenewCount(), overdueDays, accrued);

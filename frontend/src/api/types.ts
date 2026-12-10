@@ -39,6 +39,7 @@ export interface Book {
   category: string
   publicationYear: number | null
   replacementCost: number | null
+  coverImageUrl: string | null
   totalCopies: number
   availableCopies: number
 }
@@ -54,6 +55,7 @@ export interface Loan {
   bookTitle: string
   bookAuthor: string | null
   bookIsbn: string | null
+  bookCoverImageUrl: string | null
   copyBarcode: string
   memberId: number
   memberName: string
@@ -74,6 +76,7 @@ export interface Reservation {
   bookTitle: string
   bookAuthor: string
   bookIsbn: string
+  bookCoverImageUrl: string | null
   status: ReservationStatus
   position: number | null
   estimatedAvailableDate: string | null
@@ -154,6 +157,7 @@ export interface BookInput {
   category: string
   publicationYear: number | null
   replacementCost: number | null
+  coverImageUrl: string | null
   initialCopies?: number
 }
 

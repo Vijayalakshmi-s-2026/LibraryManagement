@@ -7,7 +7,7 @@ import { renderPage } from '../../test/render'
 import { MemberPage } from './MemberPage'
 
 const loan: Loan = {
-  id: 40, status: 'ISSUED', bookId: 1, bookTitle: 'Clean Code', bookAuthor: 'Robert C. Martin', bookIsbn: '9780132350884',
+  id: 40, status: 'ISSUED', bookId: 1, bookTitle: 'Clean Code', bookAuthor: 'Robert C. Martin', bookIsbn: '9780132350884', bookCoverImageUrl: null,
   copyBarcode: 'SS000001-001', memberId: 2, memberName: 'Demo Member', requestedAt: '2026-11-01T10:00:00',
   borrowedAt: '2026-11-01T11:00:00', dueDate: '2026-11-15', returnedAt: null, renewCount: 0, overdueDays: null, accruedFine: null,
 }

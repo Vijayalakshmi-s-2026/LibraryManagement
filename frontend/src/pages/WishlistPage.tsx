@@ -27,7 +27,7 @@ export function WishlistPage() {
               {wishlist.data.map(({ book }) => (
                 <div key={book.id} className="group relative">
                   <Link to={`/books/${book.id}`} className="block">
-                    <BookCover title={book.title} author={book.author} isbn={book.isbn} size="fill"
+                    <BookCover title={book.title} author={book.author} coverImageUrl={book.coverImageUrl} isbn={book.isbn} size="fill"
                       className="transition-transform duration-200 group-hover:-translate-y-1" />
                     <p className="mt-3 line-clamp-2 text-[15px] leading-snug font-semibold">{book.title}</p>
                     <p className="truncate text-[13px] text-ink-500">{book.author}</p>

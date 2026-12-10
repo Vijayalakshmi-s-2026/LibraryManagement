@@ -39,6 +39,10 @@ public class Book extends BaseEntity {
     @Column(name = "replacement_cost", precision = 10, scale = 2)
     private BigDecimal replacementCost;
 
+    /** Stock or placeholder cover art; the UI draws a plain cover when this is null. */
+    @Column(name = "cover_image_url", length = 500)
+    private String coverImageUrl;
+
     /** Soft delete: books with loan history are never physically removed. */
     @Column(name = "deleted_at")
     private LocalDateTime deletedAt;

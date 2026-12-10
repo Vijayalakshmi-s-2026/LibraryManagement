@@ -21,6 +21,7 @@ public record BookRequest(
         @NotBlank @Size(max = 100) @Pattern(regexp = "(?s).*\\p{L}.*", message = "must contain a letter") String category,
         @Min(1450) @PastOrNextYear Integer publicationYear,
         @DecimalMin("0.00") @DecimalMax(value = "1000000.00", message = "must be at most 1000000") @Digits(integer = 8, fraction = 2) BigDecimal replacementCost,
+        @Size(max = 500) @Pattern(regexp = "^(https?://\\S+)?$", message = "must be an http(s) URL") String coverImageUrl,
         @Min(0) @Max(50) Integer initialCopies
 ) {
 }

@@ -16,6 +16,7 @@ public record ReservationResponse(
         String bookTitle,
         String bookAuthor,
         String bookIsbn,
+        String bookCoverImageUrl,
         ReservationStatus status,
         Integer position,
         LocalDate estimatedAvailableDate,

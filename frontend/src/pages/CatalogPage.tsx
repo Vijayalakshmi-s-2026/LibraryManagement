@@ -116,7 +116,7 @@ export function CatalogPage() {
 function BookCard({ book }: { book: Book }) {
   return (
     <Link to={`/books/${book.id}`} className="group block">
-      <BookCover title={book.title} author={book.author} isbn={book.isbn} size="fill"
+      <BookCover title={book.title} author={book.author} coverImageUrl={book.coverImageUrl} isbn={book.isbn} size="fill"
         className="transition-transform duration-200 group-hover:-translate-y-1" />
       <h2 className="mt-3 line-clamp-2 text-[15px] leading-snug font-semibold text-ink-900">{book.title}</h2>
       <p className="mt-0.5 truncate text-[13px] text-ink-500">{book.author}</p>

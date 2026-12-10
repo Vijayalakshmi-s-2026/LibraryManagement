@@ -36,7 +36,7 @@ export function BookPage() {
       </Link>
 
       <div className="flex flex-col gap-8 sm:flex-row sm:gap-12">
-        <BookCover title={b.title} author={b.author} isbn={b.isbn} size="lg" className="self-center sm:self-start" />
+        <BookCover title={b.title} author={b.author} coverImageUrl={b.coverImageUrl} isbn={b.isbn} size="lg" className="self-center sm:self-start" />
 
         <div className="min-w-0 flex-1">
           <h1 className="font-display text-[34px] leading-tight font-bold tracking-tight">{b.title}</h1>

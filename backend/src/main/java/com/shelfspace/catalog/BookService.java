@@ -211,6 +211,7 @@ public class BookService {
         book.setCategory(req.category().trim());
         book.setPublicationYear(req.publicationYear());
         book.setReplacementCost(req.replacementCost());
+        book.setCoverImageUrl(blankToNull(req.coverImageUrl()));
     }
 
     private static void validateYear(Integer year) {
