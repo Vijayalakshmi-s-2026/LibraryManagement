@@ -1,4 +1,4 @@
-5spring:
+spring:
   application:
     name: shelfspace
   datasource:
