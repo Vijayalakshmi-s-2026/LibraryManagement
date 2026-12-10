@@ -10,7 +10,7 @@
 
 A full-stack library management system: a Spring Boot REST API and a React web app. Librarians manage the catalog, members and loans. Members search, borrow, renew and reserve books. Fines, waiting lists, reminders and dashboards run automatically.
 
-**Live demo: https://shelf-space-pi.vercel.app**. Log in with the *Member* or *Librarian* demo buttons. The API runs on a free host, so if nobody has used it for a while, the first load can take a couple of minutes.
+**Live demo: **. Log in with the *Member* or *Librarian* demo buttons. The API runs on a free host, so if nobody has used it for a while, the first load can take a couple of minutes.
 
 ![Browsing the catalog as a member](docs/screenshots/browse.png)
 
@@ -73,15 +73,7 @@ flowchart LR
 
 **Ops:** Docker (API + nginx-served web app) · GitHub Actions
 
-## Run it locally
 
-The only prerequisite is Docker.
-
-```bash
-git clone https://github.com/Hemant-Mhalsekar/ShelfSpace.git
-cd ShelfSpace
-docker compose up --build
-```
 
 Open **http://localhost:3000** and use the *Member* or *Librarian* demo button. The API's Swagger UI is at http://localhost:8080/swagger-ui.html.
 
