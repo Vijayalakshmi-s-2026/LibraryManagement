@@ -1,4 +1,4 @@
-{
+=[{
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     { "source": "/api/:path*", "destination": "https://librarymanagement-89j8.onrender.com/api/:path*" },
